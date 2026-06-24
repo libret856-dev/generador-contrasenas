@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Contraseñas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Generador de Contraseñas</h1>
+
+    <!-- Opciones de configuración -->
+    <div class="opciones">
+      <!-- Longitud -->
+      <div class="grupo-longitud">
+        <label for="slider-longitud">Longitud: <span id="valor-longitud">12</span></label>
+        <input type="range" id="slider-longitud" min="4" max="32" value="12">
+      </div>
+
+      <!-- Tipos de caracteres -->
+      <div class="grupo-checkboxes">
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-mayusculas" checked>
+          Mayúsculas (A-Z)
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-minusculas" checked>
+          Minúsculas (a-z)
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-numeros" checked>
+          Números (0-9)
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-simbolos">
+          Símbolos (!@#$%^&*)
+        </label>
+      </div>
+
+      <!-- Botón generar -->
+      <button id="btn-generar">Generar contraseña</button>
+    </div>
+
+    <!-- Resultado -->
+    <div class="resultado">
+      <input type="text" id="campo-contrasena" readonly placeholder="Haz clic en 'Generar contraseña'">
+      <button id="btn-copiar" title="Copiar al portapapeles">📋</button>
+    </div>
+
+    <!-- Indicador de fortaleza -->
+    <div class="fortaleza">
+      <div class="barra-fortaleza" id="barra-fortaleza"></div>
+      <span id="texto-fortaleza">Selecciona opciones y genera</span>
+    </div>
+
+    <!-- Historial -->
+    <div class="historial">
+      <h2>Historial</h2>
+      <ul id="lista-historial"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

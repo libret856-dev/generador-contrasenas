@@ -1,0 +1,355 @@
+/* === RESET BÁSICO === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  background: #1e1e2f;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  color: #e0e0e0;
+}
+
+h1 {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 24px;
+  font-size: 26px;
+}
+
+h2 {
+  font-size: 16px;
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+/* === OPCIONES === */
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+/* Longitud */
+.grupo-longitud {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.grupo-longitud label {
+  font-size: 14px;
+  color: #ccc;
+}
+
+#valor-longitud {
+  color: #e94560;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+#slider-longitud {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #2a2a40;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+#slider-longitud::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e94560;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#slider-longitud::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+#slider-longitud::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e94560;
+  cursor: pointer;
+  border: none;
+}
+
+/* Checkboxes */
+.grupo-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #ccc;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #e94560;
+  cursor: pointer;
+}
+
+/* Botón generar */
+#btn-generar {
+  padding: 14px;
+  background: #e94560;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.1s;
+}
+
+#btn-generar:hover {
+  background: #d63851;
+}
+
+#btn-generar:active {
+  transform: scale(0.97);
+}
+
+/* === RESULTADO === */
+.resultado {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#campo-contrasena {
+  flex: 1;
+  padding: 14px 16px;
+  background: #2a2a40;
+  border: 2px solid #3a3a55;
+  border-radius: 8px;
+  font-size: 18px;
+  font-family: 'Courier New', monospace;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+#campo-contrasena:focus {
+  border-color: #e94560;
+}
+
+#campo-contrasena::placeholder {
+  color: #666;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 13px;
+}
+
+#btn-copiar {
+  width: 50px;
+  height: 50px;
+  background: #2a2a40;
+  border: 2px solid #3a3a55;
+  border-radius: 8px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#btn-copiar:hover {
+  background: #3a3a55;
+  border-color: #e94560;
+}
+
+#btn-copiar.copiado {
+  background: #27ae60;
+  border-color: #27ae60;
+}
+
+/* === FORTALEZA === */
+.fortaleza {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.barra-fortaleza {
+  flex: 1;
+  height: 8px;
+  background: #2a2a40;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.barra-fortaleza::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  transition: width 0.4s ease, background 0.3s;
+}
+
+.barra-fortaleza.debil::after {
+  width: 25%;
+  background: #e74c3c;
+}
+
+.barra-fortaleza.media::after {
+  width: 50%;
+  background: #f39c12;
+}
+
+.barra-fortaleza.fuerte::after {
+  width: 75%;
+  background: #2ecc71;
+}
+
+.barra-fortaleza.muy-fuerte::after {
+  width: 100%;
+  background: #27ae60;
+}
+
+#texto-fortaleza {
+  font-size: 13px;
+  color: #aaa;
+  white-space: nowrap;
+  min-width: 100px;
+  text-align: right;
+}
+
+#texto-fortaleza.debil {
+  color: #e74c3c;
+}
+
+#texto-fortaleza.media {
+  color: #f39c12;
+}
+
+#texto-fortaleza.fuerte {
+  color: #2ecc71;
+}
+
+#texto-fortaleza.muy-fuerte {
+  color: #27ae60;
+}
+
+/* === HISTORIAL === */
+.historial {
+  border-top: 1px solid #2a2a40;
+  padding-top: 16px;
+}
+
+#lista-historial {
+  list-style: none;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+#lista-historial li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 4px;
+  border-bottom: 1px solid #2a2a40;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #999;
+  animation: aparecer 0.3s ease;
+}
+
+#lista-historial li:last-child {
+  border-bottom: none;
+}
+
+#lista-historial li .fecha {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: #555;
+}
+
+.historial-vacio {
+  text-align: center;
+  color: #555;
+  font-size: 13px;
+  padding: 16px 0;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === RESPONSIVO === */
+@media (max-width: 400px) {
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  #campo-contrasena {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .resultado {
+    flex-direction: column;
+  }
+
+  #btn-copiar {
+    width: 100%;
+    height: 44px;
+  }
+
+  .fortaleza {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  #texto-fortaleza {
+    text-align: left;
+    min-width: auto;
+  }
+}
